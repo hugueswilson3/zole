@@ -1,0 +1,46 @@
+{% extends 'Admin/Page_Backend/base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}Paramètres de Compte | KINÉRA FILM FIXERS{% endblock %}
+
+{% block content %}
+<div class="container-fluid px-4 py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-6">
+            <div class="card shadow-lg border-0 rounded-lg">
+                <div class="card-header bg-dark text-white py-3">
+                    <h5 class="mb-0"><i class="bi bi-gear-fill me-2"></i>Paramètres de Compte</h5>
+                </div>
+                <div class="card-body p-4">
+                    <h5 class="border-bottom pb-2 mb-4">Changer votre mot de passe</h5>
+                    <p class="text-muted small mb-4">
+                        Il est recommandé d'utiliser un mot de passe fort contenant des lettres, des chiffres et des symboles.
+                    </p>
+
+                    <form method="post">
+                        {% csrf_token %}
+                        {{ form|crispy }}
+
+                        <div class="d-grid gap-2 mt-4">
+                            <button type="submit" class="btn btn-primary">
+                                <i class="bi bi-shield-check me-1"></i> Enregistrer le nouveau mot de passe
+                            </button>
+                            <a href="{% url 'tableau_de_bord' %}" class="btn btn-light">Annuler</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="card border-danger mt-4">
+                <div class="card-body">
+                    <h6 class="text-danger"><i class="bi bi-exclamation-triangle-fill me-2"></i>Zone de sécurité</h6>
+                    <p class="small text-muted mb-0">
+                        Si vous soupçonnez une activité inhabituelle sur votre compte, changez votre mot de passe immédiatement.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

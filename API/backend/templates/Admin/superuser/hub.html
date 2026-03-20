@@ -1,0 +1,442 @@
+{% extends 'Admin/Page_Backend/base.html' %}
+{% load static %}
+
+{% block title %}Superuser HQ | Kinéra Premium{% endblock %}
+
+{% block content %}
+<div class="superuser-hub-wrapper">
+    <!-- Nebula Background -->
+    <div class="nebula-bg"></div>
+
+    <div class="hub-container">
+        <!-- Header -->
+        <header class="hub-header">
+            <div class="glass-pill">
+                <span class="pulse-icon"></span>
+                <span class="system-status">System Operational</span>
+            </div>
+            <h1>Superuser <span class="glow-text">Private Hub</span></h1>
+            <p class="hub-subtitle">Welcome back, Command Center. Monitoring site integrity and performance.</p>
+        </header>
+
+        <!-- Stats Grid (Glassmorphism) -->
+        <div class="glass-grid">
+            <div class="glass-card stat">
+                <div class="card-icon"><i class="bi bi-people-fill"></i></div>
+                <div class="card-content">
+                    <span class="label">Total Users</span>
+                    <h2 class="value">{{ total_users }}</h2>
+                    <span class="sub-label">{{ active_users }} Active now</span>
+                </div>
+                <div class="glass-glow green"></div>
+            </div>
+
+            <div class="glass-card stat">
+                <div class="card-icon"><i class="bi bi-play-circle-fill"></i></div>
+                <div class="card-content">
+                    <span class="label">Video Assets</span>
+                    <h2 class="value">{{ total_videos }}</h2>
+                    <span class="sub-label">{{ published_videos }} Published</span>
+                </div>
+                <div class="glass-glow orange"></div>
+            </div>
+
+            <div class="glass-card stat">
+                <div class="card-icon"><i class="bi bi-chat-left-dots-fill"></i></div>
+                <div class="card-content">
+                    <span class="label">Total Inquiries</span>
+                    <h2 class="value">{{ total_messages }}</h2>
+                    <span class="sub-label">{{ new_messages }} New messages</span>
+                </div>
+                <div class="glass-glow blue"></div>
+            </div>
+
+            <div class="glass-card stat">
+                <div class="card-icon"><i class="bi bi-layers-fill"></i></div>
+                <div class="card-content">
+                    <span class="label">Portfolio Projects</span>
+                    <h2 class="value">{{ total_projects }}</h2>
+                    <span class="sub-label">Verified works</span>
+                </div>
+                <div class="glass-glow purple"></div>
+            </div>
+        </div>
+
+        <!-- Main Analytics & Activity Section -->
+        <div class="hub-main-grid">
+            <!-- Large Analytics Card -->
+            <div class="glass-card chart-card">
+                <div class="card-header">
+                    <h3>Engagement Analytics</h3>
+                    <div class="header-actions">
+                        <button class="btn-glass active">Weekly</button>
+                        <button class="btn-glass">Monthly</button>
+                    </div>
+                </div>
+                <div class="chart-wrapper">
+                    <canvas id="engagementChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Recent Activity Card -->
+            <div class="glass-card activity-card">
+                <h3>Global Activity Logs</h3>
+                <div class="activity-list">
+                    {% for msg in latest_messages %}
+                    <div class="activity-item">
+                        <div class="activity-marker"></div>
+                        <div class="activity-info">
+                            <p><strong>{{ msg.sender_name }}</strong> sent a message: <em>"{{ msg.subject|truncatechars:30 }}"</em></p>
+                            <span>{{ msg.created_at|timesince }} ago</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    
+                    {% for u in latest_users %}
+                    <div class="activity-item user-join">
+                        <div class="activity-marker blue"></div>
+                        <div class="activity-info">
+                            <p>New user registered: <strong>{{ u.email }}</strong></p>
+                            <span>Joined {{ u.date_joined|timesince }} ago</span>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                <a href="{% url 'user_list' %}" class="btn-premium">View All Operations</a>
+            </div>
+        </div>
+
+        <!-- Quick Controls -->
+        <div class="quick-controls">
+            <div class="glass-card small-control">
+                <i class="bi bi-shield-lock"></i>
+                <span>Audit Logs</span>
+            </div>
+            <div class="glass-card small-control">
+                <i class="bi bi-database-gear"></i>
+                <span>Optimize Scripts</span>
+            </div>
+            <div class="glass-card small-control">
+                <i class="bi bi-cloud-arrow-up"></i>
+                <span>Site Backup</span>
+            </div>
+            <div class="glass-card small-control warning">
+                <i class="bi bi-exclamation-triangle"></i>
+                <span>Maintenance Mode</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
+
+:root {
+    --glass-bg: rgba(255, 255, 255, 0.03);
+    --glass-border: rgba(255, 255, 255, 0.1);
+    --text-primary: #ffffff;
+    --text-dim: #a0a0c0;
+    --accent-glow: #EE7A0D;
+    --hub-bg: #030308;
+    --font-outfit: 'Outfit', sans-serif;
+}
+
+.superuser-hub-wrapper {
+    background-color: var(--hub-bg);
+    min-height: 100vh;
+    color: var(--text-primary);
+    font-family: var(--font-outfit);
+    padding: 2rem;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.nebula-bg {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(238, 122, 13, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(59, 130, 246, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, rgba(168, 85, 247, 0.03) 0%, transparent 60%);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.hub-container {
+    position: relative;
+    z-index: 1;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Glass UI Elements */
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.glass-card:hover {
+    border-color: rgba(255, 255, 255, 0.2);
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+.glass-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    padding: 0.5rem 1.25rem;
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+}
+
+.pulse-icon {
+    width: 8px;
+    height: 8px;
+    background: #22c55e;
+    border-radius: 50%;
+    box-shadow: 0 0 10px #22c55e;
+    animation: hub-pulse 2s infinite;
+}
+
+@keyframes hub-pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.5); opacity: 0.5; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+/* Typography */
+h1 {
+    font-size: 3.5rem;
+    font-weight: 700;
+    letter-spacing: -2px;
+    margin-bottom: 0.5rem;
+}
+
+.glow-text {
+    background: linear-gradient(90deg, var(--accent-glow), #ffb86c);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 30px rgba(238, 122, 13, 0.3);
+}
+
+.hub-subtitle {
+    color: var(--text-dim);
+    font-size: 1.2rem;
+    margin-bottom: 3rem;
+    max-width: 600px;
+}
+
+/* Stats Styling */
+.glass-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.stat {
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.card-icon {
+    font-size: 2rem;
+    background: rgba(255, 255, 255, 0.05);
+    width: 64px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 18px;
+    color: var(--accent-glow);
+}
+
+.value { font-size: 2.2rem; font-weight: 700; margin: 0.2rem 0; }
+.label { font-size: 0.9rem; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; }
+.sub-label { font-size: 0.85rem; color: #50fa7b; }
+
+.glass-glow {
+    position: absolute;
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    filter: blur(60px);
+    z-index: -1;
+    top: -20px;
+    right: -20px;
+}
+
+.glass-glow.green { background: rgba(34, 197, 94, 0.2); }
+.glass-glow.orange { background: rgba(238, 122, 13, 0.2); }
+.glass-glow.blue { background: rgba(59, 130, 246, 0.2); }
+.glass-glow.purple { background: rgba(168, 85, 247, 0.2); }
+
+/* Main Grid */
+.hub-main-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.chart-card { min-height: 450px; }
+
+.card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 2rem;
+}
+
+.btn-glass {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid var(--glass-border);
+    color: var(--text-dim);
+    padding: 0.4rem 1rem;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.btn-glass.active {
+    background: var(--accent-glow);
+    color: #000;
+    border-color: var(--accent-glow);
+    font-weight: 600;
+}
+
+.activity-list {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    margin-bottom: 2rem;
+}
+
+.activity-item {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+}
+
+.activity-marker {
+    width: 6px;
+    height: 6px;
+    background: var(--accent-glow);
+    border-radius: 50%;
+    box-shadow: 0 0 8px var(--accent-glow);
+}
+
+.activity-marker.blue { background: #3b82f6; box-shadow: 0 0 8px #3b82f6; }
+
+.activity-info p { margin: 0; font-size: 0.95rem; }
+.activity-info span { font-size: 0.8rem; color: var(--text-dim); }
+
+.btn-premium {
+    display: block;
+    width: 100%;
+    background: linear-gradient(135deg, var(--accent-glow) 0%, #ff9d42 100%);
+    color: #000;
+    text-align: center;
+    padding: 0.8rem;
+    border-radius: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform 0.3s;
+}
+
+.btn-premium:hover { transform: scale(1.02); }
+
+/* Quick Controls */
+.quick-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1.25rem;
+}
+
+.small-control {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.5rem;
+    cursor: pointer;
+}
+
+.small-control i { font-size: 1.5rem; color: var(--text-dim); transition: 0.3s; }
+.small-control:hover i { color: var(--accent-glow); transform: rotate(15deg); }
+.small-control.warning:hover i { color: #fecaca; }
+
+/* Responsive */
+@media (max-width: 1100px) {
+    .hub-main-grid { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 768px) {
+    h1 { font-size: 2.5rem; }
+    .superuser-hub-wrapper { padding: 1.5rem; }
+}
+</style>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const ctx = document.getElementById('engagementChart').getContext('2d');
+        
+        const gradient = ctx.createLinearGradient(0, 0, 0, 400);
+        gradient.addColorStop(0, 'rgba(238, 122, 13, 0.4)');
+        gradient.addColorStop(1, 'rgba(238, 122, 13, 0)');
+
+        new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: {{ chart_labels|safe }},
+                datasets: [{
+                    label: 'engagement Score',
+                    data: {{ chart_data|safe }},
+                    borderColor: '#EE7A0D',
+                    borderWidth: 4,
+                    pointBackgroundColor: '#fff',
+                    pointBorderColor: '#EE7A0D',
+                    pointHoverRadius: 8,
+                    fill: true,
+                    backgroundColor: gradient,
+                    tension: 0.4
+                }]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: { display: false }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true,
+                        grid: { color: 'rgba(255, 255, 255, 0.05)' },
+                        ticks: { color: '#a0a0c0' }
+                    },
+                    x: {
+                        grid: { display: false },
+                        ticks: { color: '#a0a0c0' }
+                    }
+                }
+            }
+        });
+    });
+</script>
+{% endblock %}

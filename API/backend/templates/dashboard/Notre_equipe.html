@@ -1,0 +1,260 @@
+{% extends 'dashboard/base.html' %}
+{% load static %}
+
+{% block title %}L'Équipe | KINÉRA Film Fixers{% endblock %}
+
+{% block content %}
+<!-- Google Fonts pour un look Cinéma -->
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+
+<style>
+    :root {
+        --gold: #D4AF37;
+        --dark-space: #0f0f0f;
+        --light-gray: #f8f9fa;
+    }
+
+    body { font-family: 'Inter', sans-serif; background-color: #fff; }
+
+    /* Hero Header */
+    .hero-team {
+        background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)), url("{% static 'css/image/services.jpg' %}");
+        background-size: cover;
+        background-position: center;
+        padding: 120px 0 80px 0;
+        color: white;
+        text-align: center;
+    }
+
+    .hero-team h1 {
+        font-family: 'Playfair Display', serif;
+        font-size: 4rem;
+        font-weight: 800;
+        margin-bottom: 20px;
+    }
+
+    .hero-team p {
+        max-width: 100%;
+        width: 700px;
+        margin: 0 auto;
+        font-size: 1.1rem;
+        color: #ccc;
+        line-height: 1.6;
+    }
+
+    /* Team Section */
+    .team-section { padding: 100px 0; }
+
+    .profile-card {
+        border: none;
+        background: white;
+        transition: transform 0.3s ease;
+        margin-bottom: 30px;
+    }
+
+    .image-container {
+        position: relative;
+        overflow: hidden;
+        border-radius: 4px; /* Look plus pro/rectangulaire que rond */
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+    }
+
+    .profile-img {
+        width: 100%;
+        height: 450px;
+        object-fit: cover;
+        filter: grayscale(20%);
+        transition: 0.5s ease;
+    }
+
+    .profile-card:hover .profile-img {
+        filter: grayscale(0%);
+        transform: scale(1.05);
+    }
+
+    /* Content below image */
+    .profile-content {
+        padding: 25px 0;
+    }
+
+    .profile-name {
+        font-family: 'Playfair Display', serif;
+        font-size: 1.8rem;
+        font-weight: 700;
+        color: var(--dark-space);
+        margin-bottom: 5px;
+    }
+
+    .profile-role {
+        color: var(--gold);
+        text-transform: uppercase;
+        font-weight: 700;
+        letter-spacing: 2px;
+        font-size: 0.85rem;
+        margin-bottom: 15px;
+        display: block;
+    }
+
+    .profile-bio {
+        color: #666;
+        font-size: 0.95rem;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+
+    /* Badges de compétences */
+    .skill-badge {
+        background: #f0f0f0;
+        color: #444;
+        padding: 4px 12px;
+        border-radius: 50px;
+        font-size: 0.75rem;
+        font-weight: 600;
+        margin-right: 5px;
+        margin-bottom: 10px;
+        display: inline-block;
+    }
+
+    /* Social icons */
+    .profile-socials a {
+        color: #222;
+        margin-right: 15px;
+        font-size: 1.1rem;
+        transition: color 0.3s;
+    }
+
+    .profile-socials a:hover { color: var(--gold); }
+
+    /* Divider */
+    .custom-hr {
+        max-width: 50px;
+        width: 100%;
+        height: 3px;
+        background: var(--gold);
+        border: none;
+        margin: 20px 0;
+    }
+</style>
+
+<section class="hero-team">
+    <div class="container">
+        <h6 class="text-uppercase" style="color: var(--gold); letter-spacing: 4px;">Le Coeur de l'Action</h6>
+        <h1>L'Équipe KINÉRA</h1>
+        <p>Fixeurs, producteurs et logisticiens. Nous sommes vos yeux et vos oreilles sur le terrain. Une expertise locale au service de standards internationaux.</p>
+    </div>
+</section>
+
+<section class="team-section">
+    <div class="container">
+        <div class="row g-5">
+            
+            <!-- PROFIL 1: DIRECTRICE -->
+            <div class="col-lg-4">
+                <div class="profile-card">
+                    <div class="image-container">
+                        <img src="{% static 'css/image/capture.png' %}" class="profile-img" alt="Amaya Doe">
+                    </div>
+                    <div class="profile-content">
+                        <span class="profile-role">Directrice de Production</span>
+                        <h2 class="profile-name">Amaya Doe</h2>
+                        <hr class="custom-hr">
+                        <p class="profile-bio">
+                            Avec plus de 12 ans d'expérience dans la production exécutive en Afrique de l'Ouest, Amaya a coordonné des projets pour Netflix, BBC et la CNN. Experte en gestion budgétaire complexe.
+                        </p>
+                        <div class="mb-3">
+                            <span class="skill-badge">Management</span>
+                            <span class="skill-badge">Budgeting</span>
+                            <span class="skill-badge">International Relations</span>
+                        </div>
+                        <div class="profile-socials">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fas fa-envelope"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROFIL 2: FIXEUR LEAD -->
+            <div class="col-lg-4">
+                <div class="profile-card">
+                    <div class="image-container">
+                        <img src="{% static 'css/image/services.jpg' %}" class="profile-img" alt="Olivier K.">
+                    </div>
+                    <div class="profile-content">
+                        <span class="profile-role">Lead Fixer / Logistique</span>
+                        <h2 class="profile-name">Olivier K.</h2>
+                        <hr class="custom-hr">
+                        <p class="profile-bio">
+                            Spécialiste du terrain, Olivier est le maître de la logistique. Rien ne lui résiste : dédouanement de matériel, transport sécurisé et gestion des imprévus en zone reculée.
+                        </p>
+                        <div class="mb-3">
+                            <span class="skill-badge">Logistics</span>
+                            <span class="skill-badge">Customs</span>
+                            <span class="skill-badge">Security</span>
+                        </div>
+                        <div class="profile-socials">
+                            <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                            <a href="#"><i class="fas fa-phone"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PROFIL 3: REPERAGE -->
+            <div class="col-lg-4">
+                <div class="profile-card">
+                    <div class="image-container">
+                        <img src="{% static 'css/image/about-thumb.jpg' %}" class="profile-img" alt="Sylvie A.">
+                    </div>
+                    <div class="profile-content">
+                        <span class="profile-role">Location Scout / Permits</span>
+                        <h2 class="profile-name">Sylvie A.</h2>
+                        <hr class="custom-hr">
+                        <p class="profile-bio">
+                            Sylvie possède un catalogue de lieux inédits et entretient des relations privilégiées avec les autorités locales pour l'obtention rapide de permis de tournage et de drone.
+                        </p>
+                        <div class="mb-3">
+                            <span class="skill-badge">Scouting</span>
+                            <span class="skill-badge">Permits</span>
+                            <span class="skill-badge">Drone Pilot</span>
+                        </div>
+                        <div class="profile-socials">
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fas fa-camera"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<!-- Section Confiance/Stats rapide -->
+<section class="py-5 bg-dark text-white text-center">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-4">
+                <h3 class="fw-bold" style="color:var(--gold)">150+</h3>
+                <p class="small text-uppercase">Projets Fixés</p>
+            </div>
+            <div class="col-md-4">
+                <h3 class="fw-bold" style="color:var(--gold)">24/7</h3>
+                <p class="small text-uppercase">Support Terrain</p>
+            </div>
+            <div class="col-md-4">
+                <h3 class="fw-bold" style="color:var(--gold)">100%</h3>
+                <p class="small text-uppercase">Permis Obtenus</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer class="py-5 text-center">
+    <p class="text-muted">© 2025 KINÉRA FILM FIXERS. Ready to roll.</p>
+</footer>
+
+<!-- FontAwesome pour les icônes -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+{% endblock %}

@@ -1,0 +1,135 @@
+
+{% load static %}
+{% load i18n %}
+{% get_current_language as CURRENT_LANG %}
+<!DOCTYPE html>
+<html lang="{{ CURRENT_LANG }}">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}KINÉRA | African Film Excellence{% endblock %}</title>
+    
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Syncopate:wght@700&family=Inter:wght@300;400;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+    <link href="https://fonts.googleapis.com/css2?family=Permanent+Marker&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{% static 'css/base.css' %}">
+</head>
+<body>
+    <!-- Curseur WhatsApp au Centre -->
+<a href="https://wa.me/+22890140998" class="wa-float">
+    <i class="bi bi-whatsapp fs-4"></i>
+    <span class="text-uppercase" style="font-size: 13px; letter-spacing: 1px;">Contact KINÉRA</span>
+</a>
+
+    <!-- Navbar -->
+   <nav class="navbar navbar-expand-lg fixed-top" id="mainNav">
+    <div class="container">
+        <!-- Logo Textuel Style Cinéma -->
+        <a class="navbar-brand brand-logo-container" href="#home">
+            <img src="{% static 'css/image/LOGO_KINERA_FILM_FIXERS.png' %}"  alt="KINÉRA" class="nav-logo">
+        </a>
+        <!-- Bouton Mobile -->
+        <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+            <i class="bi bi-list fs-1 text-primary"></i> <!-- Icone en Orange -->
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto text-uppercase small fw-bold align-items-center">
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="{% url 'dashboard' %}">{% trans "Accueil" %}</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="{% url 'services' %}">
+                        {% trans "Services" %}
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="{% url 'about' %}">{% trans "About" %}</a>
+                </li>
+                 <li class="nav-item">
+                    <a class="nav-link px-3" href="{% url 'portfolio' %}">{% trans "Portfolio" %}</a>
+                </li>
+                <!-- Bouton Contact mis en valeur -->
+                <li class="nav-item">
+                    <a class="nav-link px-3" href="{% url 'contact' %}">{% trans "Contact" %}</a>
+                </li>
+                {% get_available_languages as LANGUAGES %}
+                {% get_current_language as CURRENT_LANG %}
+                <li class="nav-item dropdown px-3">
+                    <a class="nav-link dropdown-toggle" href="#" id="langDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                        <i class="bi bi-globe2 me-1"></i>
+                        {{ CURRENT_LANG|upper }}
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-dark" style="background: rgba(0,0,0,0.9); border: 1px solid var(--primary);">
+                        {% for lang in LANGUAGES %}
+                            <li>
+                                <form action="{% url 'set_language' %}" method="post">
+                                    {% csrf_token %}
+                                    <input name="next" type="hidden" value="{{ request.path }}">
+                                    <input name="language" type="hidden" value="{{ lang.0 }}">
+                                    <button type="submit" class="dropdown-item {% if CURRENT_LANG == lang.0 %}active{% endif %}">
+                                        {{ lang.1 }}
+                                    </button>
+                                </form>
+                            </li>
+                        {% endfor %}
+                    </ul>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+</nav>
+    <!-- Hero -->
+    <!-- Remplacez votre section Hero par celle-ci pour un look "Boîte Vidéo" -->
+<!-- Section Héro Pleine Largeur -->
+<section class="hero-cinematic" id="home">
+    <!-- La vidéo -->
+     {% if videos %}
+    <video autoplay muted loop playsinline class="hero-video-bg">
+        <source src="{{ videos.0.video_file.url }}" type="video/mp4">
+    </video>
+    {% endif %}
+   
+    <!-- <video autoplay muted loop playsinline>
+        <source src="{% static 'css/videos/HYUNDAI_Kinera_film (1).mp4' %}" type="video/mp4">
+    </video> -->
+    <!-- Le contenu par-dessus -->
+    <div class="overlay-content text-center">
+        <div class="container">
+            <h6 class="text-uppercase fw-bold text-warning mb-3 animate__animated animate__fadeInDown" style="letter-spacing: 8px; font-size: 0.8rem;">
+                African Support
+            </h6>
+            <h1 class="display-2 fw-black text-white mb-4" style="font-family: 'Syncopate', sans-serif; letter-spacing: -2px;">
+                KINERA <span style="color: var(--primary);">FILMS FIXERS</span>
+            </h1>
+            <div class="animate__animated animate__fadeInUp">
+                <a href="{% url 'services' %}" class="btn btn-warning px-4 py-2 fw-bold rounded-0 text-uppercase" style="background: var(--primary); border:none;">
+                    Our Services
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+    {% block content %}
+
+    {% endblock %}
+    <footer class="bg-black py-4 text-center">
+        <p class="small text-muted mb-0 opacity-50">© 2025 KINÉRA FILM FIXERS. West African Production Hub.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Navbar change background on scroll
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 50) {
+                document.getElementById('mainNav').classList.add('scrolled');
+            } else {
+                document.getElementById('mainNav').classList.remove('scrolled');
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,253 @@
+{% extends 'Admin/Page_Backend/base.html' %}
+{% load static %}
+
+{% block title %}{{ project.title }} | Media Hub{% endblock %}
+
+{% block content %}
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
+
+    :root {
+        --studio-bg: #030308;
+        --accent-color: #EE7A0D;
+        --glass-white: rgba(255, 255, 255, 0.03);
+        --glass-border: rgba(255, 255, 255, 0.08);
+        --text-dim: #94a3b8;
+    }
+
+    .studio-wrapper {
+        background-color: var(--studio-bg);
+        min-height: 100vh;
+        color: white;
+        font-family: 'Outfit', sans-serif;
+        position: relative;
+        overflow-x: hidden;
+        padding-bottom: 5rem;
+    }
+
+    .nebula-bg {
+        position: fixed;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: radial-gradient(circle at 50% 10%, rgba(238, 122, 13, 0.06) 0%, transparent 50%);
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    .content-relative { position: relative; z-index: 1; }
+
+    /* Header & Badges */
+    .glow-text {
+        background: linear-gradient(90deg, var(--accent-color), #ffb86c);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .badge-studio {
+        padding: 5px 12px;
+        border-radius: 8px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    .badge-type { background: rgba(255,255,255,0.05); color: var(--text-dim); border: 1px solid var(--glass-border); }
+    .badge-featured { background: rgba(238, 122, 13, 0.15); color: var(--accent-color); border: 1px solid rgba(238, 122, 13, 0.3); }
+
+    /* Buttons */
+    .btn-premium {
+        background: var(--accent-color);
+        color: black !important;
+        font-weight: 700;
+        border-radius: 12px;
+        padding: 10px 20px;
+        transition: 0.3s;
+        text-decoration: none;
+        border: none;
+    }
+    .btn-premium:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(238, 122, 13, 0.3); }
+
+    .back-link {
+        color: var(--text-dim);
+        text-decoration: none;
+        transition: 0.3s;
+        font-size: 0.9rem;
+    }
+    .back-link:hover { color: white; transform: translateX(-5px); }
+
+    /* Media Grid */
+    .media-card {
+        background: var(--glass-white);
+        border: 1px solid var(--glass-border);
+        border-radius: 20px;
+        overflow: hidden;
+        transition: 0.3s ease;
+        position: relative;
+        height: 100%;
+    }
+
+    .media-card:hover {
+        border-color: rgba(255,255,255,0.2);
+        transform: scale(1.02);
+    }
+
+    .media-preview {
+        aspect-ratio: 16/9;
+        background: #000;
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+    }
+
+    .media-preview img, .media-preview video {
+        width: 100%; height: 100%;
+        object-fit: cover;
+    }
+
+    /* Media Overlay on Hover */
+    .media-overlay {
+        position: absolute;
+        inset: 0;
+        background: rgba(0,0,0,0.7);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        opacity: 0;
+        transition: 0.3s;
+    }
+    .media-card:hover .media-overlay { opacity: 1; }
+
+    .btn-delete-media {
+        background: rgba(239, 68, 68, 0.2);
+        color: #f87171;
+        border: 1px solid rgba(239, 68, 68, 0.3);
+        width: 45px; height: 45px;
+        border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        transition: 0.3s;
+        text-decoration: none;
+    }
+    .btn-delete-media:hover { background: #ef4444; color: white; transform: scale(1.1); }
+
+    /* Empty State */
+    .empty-assets {
+        border: 2px dashed var(--glass-border);
+        border-radius: 30px;
+        padding: 60px;
+        text-align: center;
+        color: var(--text-dim);
+    }
+
+    .media-info {
+        padding: 12px 15px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        background: rgba(255,255,255,0.02);
+    }
+</style>
+
+<div class="studio-wrapper">
+    <div class="nebula-bg"></div>
+
+    <div class="container py-5 content-relative">
+        
+        <!-- Navigation -->
+        <nav class="mb-4">
+            <a href="{% url 'portfolio_list' %}" class="back-link d-inline-flex align-items-center gap-2">
+                <i class="bi bi-arrow-left"></i> Retour au portfolio
+            </a>
+        </nav>
+
+        <!-- Header Section -->
+        <div class="glass-card p-4 mb-5" style="background: var(--glass-white); border-radius: 24px; border: 1px solid var(--glass-border);">
+            <div class="row align-items-center">
+                <div class="col-md-7">
+                    <div class="d-flex align-items-center gap-3 mb-2">
+                        <span class="badge-studio badge-type">{{ project.get_project_type_display }}</span>
+                        {% if project.is_featured %}
+                            <span class="badge-studio badge-featured"><i class="bi bi-star-fill me-1"></i> Featured</span>
+                        {% endif %}
+                    </div>
+                    <h1 class="display-5 fw-bold glow-text mb-0">{{ project.title }}</h1>
+                </div>
+                <div class="col-md-5 text-md-end mt-3 mt-md-0">
+                    <a href="{% url 'portfolio_media_add' project.pk %}" class="btn-premium">
+                        <i class="bi bi-plus-circle me-2"></i> Ajouter un Asset
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project Assets Section -->
+        <div class="d-flex align-items-center gap-2 mb-4">
+            <h3 class="h4 fw-bold m-0">Library Assets</h3>
+            <span class="text-muted">({{ medias.count }} fichiers)</span>
+        </div>
+
+        <div class="row g-4">
+            {% if medias %}
+                {% for media in medias %}
+                <div class="col-xl-3 col-lg-4 col-md-6">
+                    <div class="media-card">
+                        <div class="media-preview">
+                            {% if media.is_video %}
+                                <video preload="metadata">
+                                    <source src="{{ media.file.url }}">
+                                </video>
+                                <div class="position-absolute top-50 start-50 translate-middle pointer-events-none">
+                                    <i class="bi bi-play-circle-fill display-6 opacity-75"></i>
+                                </div>
+                            {% else %}
+                                <img src="{{ media.file.url }}" alt="Asset">
+                            {% endif %}
+                            
+                            <!-- Overlay d'action -->
+                            <div class="media-overlay">
+                                <a href="{% url 'portfolio_media_delete' media.pk %}" class="btn-delete-media" title="Supprimer cet asset">
+                                    <i class="bi bi-trash3"></i>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="media-info">
+                            <span class="small text-muted">
+                                <i class="bi bi-hash"></i> Asset #{{ forloop.counter }}
+                            </span>
+                            <span class="small text-muted">Ordre: {{ media.order }}</span>
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            {% else %}
+                <div class="col-12">
+                    <div class="empty-assets">
+                        <i class="bi bi-cloud-slash display-4 d-block mb-3"></i>
+                        <h5>Aucun média associé à ce projet</h5>
+                        <p class="mb-4">Commencez par uploader des images ou des vidéos pour donner vie à ce projet.</p>
+                        <a href="{% url 'portfolio_media_add' project.pk %}" class="btn-premium btn-sm">
+                            Importer des fichiers
+                        </a>
+                    </div>
+                </div>
+            {% endif %}
+        </div>
+
+    </div>
+</div>
+
+<script>
+    // Petit script pour jouer la vidéo au survol de la carte (optionnel mais cool)
+    document.querySelectorAll('.media-card').forEach(card => {
+        const video = card.querySelector('video');
+        if (video) {
+            card.addEventListener('mouseenter', () => video.play());
+            card.addEventListener('mouseleave', () => {
+                video.pause();
+                video.currentTime = 0;
+            });
+        }
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends 'dashboard/base.html' %}
+{% load static %}
+{% load i18n %}
+{% load crispy_forms_tags %}
+
+{% block title %}Connexion | Video Producer{% endblock %}
+{% block content %}
+
+    <header class="glass-header text-center">
+        <div class="container">
+            <i class="bi bi-camera-reels fs-1 text-warning mb-3"></i>
+            <h1 class="display-4 fw-bold">Production Management</h1>
+            <p class="lead text-muted">Votre partenaire logistique au Bénin et au Togo.</p>
+        </div>
+    </header>
+
+    <section class="content-section">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6">
+                    <h2 class="mb-4">Coordination technique de bout en bout</h2>
+                    <p>Nous gérons l'intégralité de votre chaîne de production, de la phase de pré-production au clap final. Notre expertise locale vous garantit une fluidité totale malgré les défis logistiques.</p>
+                    <ul class="list-unstyled">
+                        <li class="mb-2"><i class="bi bi-check2-circle text-warning me-2"></i> Recrutement d'équipes locales multilingues.</li>
+                        <li class="mb-2"><i class="bi bi-check2-circle text-warning me-2"></i> Gestion du parc matériel et location d'équipement.</li>
+                        <li class="mb-2"><i class="bi bi-check2-circle text-warning me-2"></i> Planification budgétaire et optimisation des coûts.</li>
+                        <li class="mb-2"><i class="bi bi-check2-circle text-warning me-2"></i> Transport, hébergement et catering.</li>
+                    </ul>
+                    <a href="index.html" class="btn btn-outline-light mt-4">Retour à l'accueil</a>
+                    <a href="contact.html" class="btn btn-warning mt-4 ms-2">Demander un devis</a>
+                </div>
+                <div class="col-lg-6">
+                    <div class="feature-box">
+                        <h3 class="h5 text-warning">Pourquoi nous choisir ?</h3>
+                        <p class="small text-muted">Avec plus de 10 ans d'expérience sur le terrain, nous comprenons les exigences des productions internationales et les réalités locales.</p>
+                        <hr class="opacity-10">
+                        <div class="d-flex mb-3">
+                            <div class="me-3"><i class="bi bi-people fs-3"></i></div>
+                            <div><h6>Équipes Qualifiées</h6><p class="small text-muted">Accès à un réseau de techniciens certifiés.</p></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+{% endblock %}

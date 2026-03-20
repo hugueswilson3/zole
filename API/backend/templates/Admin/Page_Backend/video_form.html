@@ -1,0 +1,282 @@
+{% extends 'Admin/Page_Backend/base.html' %}
+{% load static %}
+
+{% block title %}{{ title }} | Kinéra Studio{% endblock %}
+
+{% block content %}
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
+
+    :root {
+        --studio-bg: #030308;
+        --accent-color: #EE7A0D;
+        --glass-white: rgba(255, 255, 255, 0.03);
+        --glass-border: rgba(255, 255, 255, 0.08);
+        --text-dim: #94a3b8;
+    }
+
+    .studio-wrapper {
+        background-color: var(--studio-bg);
+        min-height: 100vh;
+        color: white;
+        font-family: 'Outfit', sans-serif;
+        position: relative;
+        overflow-x: hidden;
+        padding-bottom: 5rem;
+    }
+
+    .nebula-bg {
+        position: fixed;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: radial-gradient(circle at 80% 20%, rgba(238, 122, 13, 0.07) 0%, transparent 40%);
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    .content-relative { position: relative; z-index: 1; }
+
+    .glow-text {
+        background: linear-gradient(90deg, var(--accent-color), #ffb86c);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    /* Form Elements Styling */
+    .glass-card {
+        background: var(--glass-white);
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--glass-border);
+        border-radius: 24px;
+        padding: 2rem;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: var(--text-dim);
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 0.75rem;
+    }
+
+    .form-control, .form-select {
+        background: rgba(255, 255, 255, 0.05) !important;
+        border: 1px solid var(--glass-border) !important;
+        color: white !important;
+        border-radius: 12px;
+        padding: 12px 15px;
+        transition: 0.3s;
+    }
+
+    .form-control:focus, .form-select:focus {
+        border-color: var(--accent-color) !important;
+        box-shadow: 0 0 15px rgba(238, 122, 13, 0.2) !important;
+        background: rgba(255, 255, 255, 0.08) !important;
+    }
+
+    /* File Preview Boxes */
+    .media-preview-box {
+        background: #000;
+        border: 1px solid var(--glass-border);
+        border-radius: 15px;
+        overflow: hidden;
+        margin-top: 10px;
+        position: relative;
+    }
+
+    /* Buttons */
+    .btn-premium {
+        background: linear-gradient(135deg, var(--accent-color) 0%, #ff9d42 100%);
+        color: black !important;
+        padding: 12px 30px;
+        border-radius: 14px;
+        font-weight: 700;
+        border: none;
+        transition: 0.3s;
+    }
+    .btn-premium:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(238, 122, 13, 0.3); }
+
+    .btn-cancel {
+        background: rgba(255,255,255,0.05);
+        color: white;
+        padding: 12px 30px;
+        border-radius: 14px;
+        text-decoration: none;
+        transition: 0.3s;
+        border: 1px solid var(--glass-border);
+    }
+    .btn-cancel:hover { background: rgba(255,255,255,0.1); color: white; }
+
+    /* Custom Switch */
+    .form-check-input {
+        background-color: rgba(255,255,255,0.1);
+        border-color: var(--glass-border);
+        cursor: pointer;
+    }
+    .form-check-input:checked {
+        background-color: var(--accent-color);
+        border-color: var(--accent-color);
+    }
+
+    .back-link {
+        color: var(--text-dim);
+        text-decoration: none;
+        transition: 0.3s;
+    }
+    .back-link:hover { color: white; }
+</style>
+
+<div class="studio-wrapper">
+    <div class="nebula-bg"></div>
+
+    <div class="container py-5 content-relative">
+        
+        <!-- Header Section -->
+        <div class="row mb-5 align-items-center">
+            <div class="col-md-8">
+                <a href="{% url 'video_list' %}" class="back-link mb-2 d-inline-block">
+                    <i class="bi bi-arrow-left"></i> Retour à la bibliothèque
+                </a>
+                <h1 class="display-5 fw-bold text-white m-0">
+                    {{ action }} <span class="glow-text">Production</span>
+                </h1>
+            </div>
+        </div>
+
+        {% if form.errors %}
+        <div class="alert alert-danger glass-card border-danger mb-4">
+            <i class="bi bi-exclamation-triangle-fill me-2"></i> Veuillez corriger les erreurs ci-dessous.
+        </div>
+        {% endif %}
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <div class="row g-4">
+                
+                <!-- LEFT COLUMN: Main Info -->
+                <div class="col-lg-8">
+                    <div class="glass-card">
+                        <h4 class="mb-4">Informations Générales</h4>
+                        
+                        <!-- Titre -->
+                        <div class="mb-4">
+                            <label class="form-label">{{ form.title.label }}</label>
+                            {{ form.title }}
+                            <div class="text-danger small mt-1">{{ form.title.errors }}</div>
+                        </div>
+
+                        <!-- Description -->
+                        <div class="mb-4">
+                            <label class="form-label">{{ form.description.label }}</label>
+                            {{ form.description }}
+                            <div class="text-danger small mt-1">{{ form.description.errors }}</div>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label">{{ form.category.label }}</label>
+                                {{ form.category }}
+                                <div class="text-danger small mt-1">{{ form.category.errors }}</div>
+                            </div>
+                            <div class="col-md-6 mb-4">
+                                <label class="form-label">{{ form.custom_url.label }} (Slug)</label>
+                                {{ form.custom_url }}
+                                <div class="text-danger small mt-1">{{ form.custom_url.errors }}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-card mt-4">
+                        <h4 class="mb-4">Fichiers Sources</h4>
+                        
+                        <!-- Vidéo File -->
+                        <div class="mb-4">
+                            <label class="form-label"><i class="bi bi-camera-reels me-2"></i> Master Vidéo (.mp4)</label>
+                            {{ form.video_file }}
+                            {% if form.instance.video_file %}
+                                <div class="media-preview-box">
+                                    <video width="100%" height="200" controls>
+                                        <source src="{{ form.instance.video_file.url }}">
+                                    </video>
+                                </div>
+                            {% endif %}
+                            <div class="text-danger small mt-1">{{ form.video_file.errors }}</div>
+                        </div>
+
+                        <!-- Thumbnail -->
+                        <div class="mb-0">
+                            <label class="form-label"><i class="bi bi-image me-2"></i> Miniature (Poster)</label>
+                            {{ form.thumbnail }}
+                            {% if form.instance.thumbnail %}
+                                <div class="media-preview-box mt-2" style="max-width: 300px;">
+                                    <img src="{{ form.instance.thumbnail.url }}" class="img-fluid">
+                                </div>
+                            {% endif %}
+                            <div class="text-danger small mt-1">{{ form.thumbnail.errors }}</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- RIGHT COLUMN: Settings & Metadata -->
+                <div class="col-lg-4">
+                    <div class="glass-card mb-4">
+                        <h4 class="mb-4">Paramètres</h4>
+                        
+                        <!-- Switch Publication -->
+                        <div class="form-check form-switch mb-4 p-0 d-flex justify-content-between align-items-center">
+                            <label class="form-label m-0">Publier la vidéo</label>
+                            {{ form.is_published }}
+                        </div>
+
+                        <!-- Featured Checkbox -->
+                        <div class="form-check mb-4 p-0 d-flex justify-content-between align-items-center">
+                            <label class="form-label m-0">Mettre en avant <i class="bi bi-star-fill text-warning ms-1"></i></label>
+                            <div style="transform: scale(1.2);">{{ form.is_featured }}</div>
+                        </div>
+
+                        <hr class="my-4 border-secondary">
+
+                        <!-- Durée -->
+                        <div class="mb-4">
+                            <label class="form-label">Durée (secondes)</label>
+                            {{ form.duration }}
+                            <div class="text-danger small mt-1">{{ form.duration.errors }}</div>
+                        </div>
+
+                        <!-- Ordre -->
+                        <div class="mb-0">
+                            <label class="form-label">Priorité d'ordre</label>
+                            {{ form.order }}
+                            <div class="text-danger small mt-1">{{ form.order.errors }}</div>
+                        </div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="sticky-top" style="top: 20px;">
+                        <button type="submit" class="btn-premium w-100 mb-3">
+                            <i class="bi bi-cloud-arrow-up-fill me-2"></i> {{ action }} Production
+                        </button>
+                        <a href="{% url 'video_list' %}" class="btn-cancel w-100 d-block text-center">
+                            Annuler les modifications
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Ajout automatique des classes Bootstrap aux inputs Django s'ils ne les ont pas
+    document.querySelectorAll('input, select, textarea').forEach(element => {
+        if (!element.classList.contains('form-check-input')) {
+            element.classList.add('form-control');
+        }
+        if (element.tagName === 'SELECT') {
+            element.classList.add('form-select');
+        }
+    });
+</script>
+{% endblock %}

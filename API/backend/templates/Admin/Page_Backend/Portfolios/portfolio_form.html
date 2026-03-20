@@ -1,0 +1,249 @@
+{% extends 'Admin/Page_Backend/base.html' %}
+{% load static %}
+
+{% block title %}{{ title|default:"Configuration Projet" }} | Kinéra Studio{% endblock %}
+
+{% block content %}
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
+
+    :root {
+        --studio-bg: #030308;
+        --accent-color: #EE7A0D;
+        --glass-white: rgba(255, 255, 255, 0.03);
+        --glass-border: rgba(255, 255, 255, 0.08);
+        --text-dim: #94a3b8;
+    }
+
+    .studio-wrapper {
+        background-color: var(--studio-bg);
+        min-height: 100vh;
+        color: white;
+        font-family: 'Outfit', sans-serif;
+        position: relative;
+        overflow-x: hidden;
+        padding-bottom: 5rem;
+    }
+
+    .nebula-bg {
+        position: fixed;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: radial-gradient(circle at 20% 80%, rgba(238, 122, 13, 0.06) 0%, transparent 40%);
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    .content-relative { position: relative; z-index: 1; }
+
+    .glow-text {
+        background: linear-gradient(90deg, var(--accent-color), #ffb86c);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    /* Glass Elements */
+    .glass-card {
+        background: var(--glass-white);
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--glass-border);
+        border-radius: 24px;
+        padding: 2rem;
+        height: 100%;
+    }
+
+    /* Form Design */
+    .form-label {
+        font-weight: 600;
+        color: var(--text-dim);
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 0.6rem;
+    }
+
+    .form-control, .form-select {
+        background: rgba(255, 255, 255, 0.04) !important;
+        border: 1px solid var(--glass-border) !important;
+        color: white !important;
+        border-radius: 12px;
+        padding: 12px 15px;
+        transition: 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .form-control:focus, .form-select:focus {
+        border-color: var(--accent-color) !important;
+        box-shadow: 0 0 15px rgba(238, 122, 13, 0.15) !important;
+        background: rgba(255, 255, 255, 0.07) !important;
+    }
+
+    /* Specific for TextArea */
+    textarea.form-control { min-height: 120px; }
+
+    /* Checkbox & Switch Customization */
+    .form-check-input {
+        background-color: rgba(255,255,255,0.1);
+        border-color: var(--glass-border);
+        width: 1.2em; height: 1.2em;
+    }
+    .form-check-input:checked {
+        background-color: var(--accent-color);
+        border-color: var(--accent-color);
+    }
+
+    /* Preview Box */
+    .preview-placeholder {
+        aspect-ratio: 16/9;
+        background: #000;
+        border: 1px solid var(--glass-border);
+        border-radius: 15px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #333;
+        margin-top: 10px;
+        overflow: hidden;
+    }
+    .preview-placeholder img { width: 100%; height: 100%; object-fit: cover; }
+
+    /* Action Buttons */
+    .btn-save {
+        background: linear-gradient(135deg, var(--accent-color) 0%, #ff9d42 100%);
+        color: black !important;
+        padding: 14px 30px;
+        border-radius: 14px;
+        font-weight: 700;
+        border: none;
+        transition: 0.3s;
+    }
+    .btn-save:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(238, 122, 13, 0.3); }
+
+    .btn-cancel {
+        background: rgba(255,255,255,0.05);
+        color: white;
+        padding: 14px 30px;
+        border-radius: 14px;
+        text-decoration: none;
+        transition: 0.3s;
+        border: 1px solid var(--glass-border);
+        text-align: center;
+    }
+    .btn-cancel:hover { background: rgba(255,255,255,0.1); color: white; }
+
+    .back-link { color: var(--text-dim); text-decoration: none; transition: 0.3s; }
+    .back-link:hover { color: white; }
+
+    /* Erreurs Django */
+    .errorlist { list-style: none; padding: 0; color: #ff5555; font-size: 0.85rem; margin-top: 5px; }
+</style>
+
+<div class="studio-wrapper">
+    <div class="nebula-bg"></div>
+
+    <div class="container py-5 content-relative">
+        
+        <!-- Header -->
+        <div class="mb-5">
+            <a href="{% url 'portfolio_list' %}" class="back-link mb-3 d-inline-block">
+                <i class="bi bi-arrow-left"></i> Retour au Portfolio
+            </a>
+            <h1 class="display-5 fw-bold text-white m-0">
+                Configuration <span class="glow-text">Projet</span>
+            </h1>
+        </div>
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            
+            <div class="row g-4">
+                <!-- COLONNE GAUCHE: Identité du projet -->
+                <div class="col-lg-8">
+                    <div class="glass-card">
+                        <h4 class="h5 fw-bold mb-4 d-flex align-items-center">
+                            <i class="bi bi-info-circle me-2 text-warning"></i> Informations Fondamentales
+                        </h4>
+                        
+                        <!-- On boucle sur les champs pour un contrôle précis, ou on utilise le script JS plus bas -->
+                        {% for field in form %}
+                            {% if field.name == "title" or field.name == "description" or field.name == "project_type" %}
+                            <div class="mb-4">
+                                <label class="form-label" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                {{ field }}
+                                {% if field.errors %}<div class="errorlist">{{ field.errors }}</div>{% endif %}
+                                {% if field.help_text %}<small class="text-muted d-block mt-1">{{ field.help_text }}</small>{% endif %}
+                            </div>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- COLONNE DROITE: Visuels & Options -->
+                <div class="col-lg-4">
+                    <div class="glass-card mb-4">
+                        <h4 class="h5 fw-bold mb-4 d-flex align-items-center">
+                            <i class="bi bi-gear me-2 text-warning"></i> Paramètres
+                        </h4>
+                        
+                        {% for field in form %}
+                            <!-- Gestion des Checkbox/Switch -->
+                            {% if field.field.widget.input_type == "checkbox" %}
+                            <div class="form-check form-switch d-flex justify-content-between align-items-center p-0 mb-3">
+                                <label class="form-label m-0" for="{{ field.id_for_label }}">{{ field.label }}</label>
+                                <div style="transform: scale(1.2);">{{ field }}</div>
+                            </div>
+                            
+                            <!-- Gestion de l'image de couverture (Thumbnail) -->
+                            {% elif field.name == "thumbnail" or field.name == "image" or field.name == "cover" %}
+                            <div class="mb-4">
+                                <label class="form-label">{{ field.label }}</label>
+                                {{ field }}
+                                <div class="preview-placeholder">
+                                    {% if form.instance.pk and field.value %}
+                                        <img src="{{ field.value.url }}" alt="Preview">
+                                    {% else %}
+                                        <i class="bi bi-image display-4"></i>
+                                    {% endif %}
+                                </div>
+                            </div>
+
+                            <!-- Tous les autres champs restants (dates, ordres, etc.) -->
+                            {% elif field.name not in "title description project_type is_featured is_published thumbnail image cover" %}
+                            <div class="mb-3">
+                                <label class="form-label">{{ field.label }}</label>
+                                {{ field }}
+                            </div>
+                            {% endif %}
+                        {% endfor %}
+                    </div>
+
+                    <!-- Actions fixes -->
+                    <div class="sticky-top" style="top: 20px; z-index: 10;">
+                        <button type="submit" class="btn-save w-100 mb-3">
+                            <i class="bi bi-check-circle-fill me-2"></i> Enregistrer le Projet
+                        </button>
+                        <a href="{% url 'portfolio_list' %}" class="btn-cancel w-100 d-block">
+                            Abandonner
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    // Automatisation du style Bootstrap pour les champs Django
+    document.addEventListener("DOMContentLoaded", function() {
+        const inputs = document.querySelectorAll('input, select, textarea');
+        inputs.forEach(el => {
+            if (el.type === 'checkbox') {
+                el.classList.add('form-check-input');
+            } else if (el.type === 'file') {
+                el.classList.add('form-control');
+            } else {
+                el.classList.add('form-control');
+            }
+            if (el.tagName === 'SELECT') el.classList.add('form-select');
+        });
+    });
+</script>
+{% endblock %}

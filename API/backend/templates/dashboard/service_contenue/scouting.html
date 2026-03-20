@@ -1,0 +1,51 @@
+{% extends 'dashboard/base.html' %}
+{% load static %}
+{% load i18n %}
+{% load crispy_forms_tags %}
+
+{% block title %}Connexion | Video Producer{% endblock %}
+{% block content %}
+
+
+
+    <header class="hero-scouting">
+        <div class="container">
+            <h1 class="display-3 fw-bold">Location Scouting</h1>
+            <p class="lead">Des décors uniques pour des histoires mémorables.</p>
+        </div>
+    </header>
+
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="location-card p-4 text-center">
+                        <i class="bi bi-bank fs-1 text-warning mb-3"></i>
+                        <h5>Sites Historiques</h5>
+                        <p class="small text-muted">Palais royaux d'Abomey, Ouidah et l'héritage colonial.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="location-card p-4 text-center">
+                        <i class="bi bi-tree fs-1 text-warning mb-3"></i>
+                        <h5>Nature Sauvage</h5>
+                        <p class="small text-muted">Parc de la Pendjari, cascades de Kpalimé et savanes.</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="location-card p-4 text-center">
+                        <i class="bi bi-water fs-1 text-warning mb-3"></i>
+                        <h5>Zones Côtières</h5>
+                        <p class="small text-muted">Villages lacustres (Ganvié) et plages de sable fin.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-5 p-5 bg-dark rounded-4 border border-secondary text-center">
+                <h3>Vous cherchez un décor spécifique ?</h3>
+                <p>Notre base de données contient plus de 500 lieux répertoriés au Bénin et au Togo.</p>
+                <a href="contact.html" class="btn btn-warning px-5 mt-3">Contactez nos scouteurs</a>
+            </div>
+        </div>
+    </section>
+{% endblock %}

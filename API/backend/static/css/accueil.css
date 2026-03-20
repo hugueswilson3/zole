@@ -1,0 +1,343 @@
+    /* Style de la carte */
+    .expertise-card {
+        transition: all 0.3s ease-in-out;
+        border-radius: 15px;
+        overflow: hidden;
+        border: 1px solid transparent !important; /* Prévient le saut de mise en page */
+    }
+
+    /* Effet au survol : la carte devient ORANGE */
+    .expertise-card:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 1rem 3rem rgba(253, 126, 20, 0.2) !important; /* Ombre légèrement orangée */
+        background-color: #fffaf5; /* Fond très légèrement orange/crème */
+        border: 1px solid #fd7e14 !important; /* Bordure ORANGE */
+    }
+
+    /* Style du cercle de l'icône */
+    .icon-box {
+        width: 60px;
+        height: 60px;
+        background-color: rgba(13, 110, 253, 0.1); /* Bleu par défaut */
+        color: #0d6efd; /* Bleu par défaut */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 50%;
+        margin: 0 auto;
+        font-size: 1.5rem;
+        transition: 0.3s;
+    }
+
+    /* Animation de l'icône au survol -> Devient ORANGE */
+    .expertise-card:hover .icon-box {
+        background-color: #fd7e14; /* Fond ORANGE */
+        color: white;
+        transform: scale(1.1);
+    }
+
+    /* Changer la couleur du texte et des icônes de liste au survol */
+    .expertise-card:hover .card-text, 
+    .expertise-card:hover h4 a,
+    .expertise-card:hover .list-unstyled li {
+        color: #000 !important; /* Garde le texte lisible */
+    }
+
+    .expertise-card:hover .text-primary {
+        color: #fd7e14 !important; /* Les petites icônes check deviennent ORANGE */
+    }
+    
+    .expertise-card:hover h4 a {
+        color: #fd7e14 !important; /* Le titre devient ORANGE */
+    }
+
+    /* Ajustement des listes */
+    .expertise-card ul li {
+        margin-bottom: 5px;
+    }
+
+    /* SECTION NOS PARTENAIRES */
+    .partners-section {
+        background: linear-gradient(135deg, #111 0%, #000 100%);
+        padding: 80px 20px;
+        text-align: center;
+        border-top: 2px solid orange;
+        border-bottom: 2px solid orange;
+    }
+
+    /* TITRE */
+    .partners-title {
+        color: white;
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin-bottom: 50px;
+        letter-spacing: 5px;
+        text-transform: uppercase;
+    }
+    
+    .partners-title span {
+        color: orange;
+    }
+
+    /* ALIGNEMENT DES LOGOS (GRID POUR UNE MEILLEURE SCALABILITÉ) */
+    .partners-logos {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+        gap: 30px;
+        justify-content: center;
+        align-items: center;
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    /* LOGO ROND / CARTE */
+    .partner-item {
+        background: white;
+        border-radius: 15px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        height: 120px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        border: 2px solid transparent;
+    }
+
+    .partner-item:hover {
+        transform: translateY(-8px);
+        border-color: orange;
+        box-shadow: 0 15px 35px rgba(255, 165, 0, 0.2);
+    }
+
+    /* IMAGE */
+    .partner-item img {
+        max-width: 100%;
+        max-height: 80px;
+        object-fit: contain;
+        filter: grayscale(100%);
+        transition: filter 0.3s ease;
+    }
+    
+    .partner-item:hover img {
+        filter: grayscale(0%);
+    }
+    
+    .partner-item span {
+        color: #333;
+        font-weight: 700;
+        text-align: center;
+        font-size: 0.9rem;
+    }
+
+        .gallery-carousel-wrapper,
+        .videos-carousel-wrapper {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .gallery-carousel,
+        .videos-carousel {
+            display: flex;
+            gap: 1.5rem;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            padding: 0.5rem 0;
+            scrollbar-width: none;
+        }
+
+        .gallery-carousel::-webkit-scrollbar,
+        .videos-carousel::-webkit-scrollbar {
+            display: none;
+        }
+
+        .carousel-slide {
+            flex: 0 0 calc(25% - 1.125rem);
+            min-width: 250px;
+        }
+
+        @media (max-width: 1200px) {
+            .carousel-slide {
+                flex: 0 0 calc(33.333% - 1rem);
+                min-width: 200px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .carousel-slide {
+                flex: 0 0 calc(50% - 0.75rem);
+                min-width: 150px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .carousel-slide {
+                flex: 0 0 calc(100% - 0.5rem);
+                min-width: 100%;
+            }
+        }
+
+        .carousel-btn {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(238, 122, 13, 0.8);
+            border: none;
+            color: white;
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.2rem;
+            z-index: 10;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .carousel-btn:hover {
+            background: rgba(238, 122, 13, 1);
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 0 15px rgba(238, 122, 13, 0.8);
+        }
+
+        .carousel-btn-prev {
+            left: 1rem;
+        }
+
+        .carousel-btn-next {
+            right: 1rem;
+        }
+
+        /* Bouton son (mute/unmute) */
+        .mute-toggle-btn {
+            position: absolute;
+            top: 0.6rem;
+            right: 0.6rem;
+            z-index: 10;
+            background: rgba(0, 0, 0, 0.55);
+            border: none;
+            color: #fff;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.2s ease, transform 0.2s ease;
+            backdrop-filter: blur(4px);
+        }
+
+        .mute-toggle-btn:hover {
+            background: #EA8808;
+            transform: scale(1.1);
+        }
+
+        /* Panneau d'infos sous la vidéo */
+        .video-info-panel {
+            background: #111;
+            border-top: 2px solid #EA8808;
+        }
+
+        .video-info-panel h6 {
+            font-size: 0.9rem;
+            line-height: 1.3;
+        }
+
+    /* Styles pour les Boutons de Carte (Thème Sombre) */
+    .dark-card-btn {
+        background: #111;
+        border-radius: 20px;
+        transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        overflow: hidden;
+        position: relative;
+        border: 1px solid rgba(255, 255, 255, 0.05) !important;
+    }
+    
+    .dark-card-btn::before {
+        content: '';
+        position: absolute;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: orange;
+        transform: scaleY(0);
+        transform-origin: bottom;
+        transition: transform 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        z-index: 0;
+    }
+    
+    .dark-card-btn:hover::before {
+        transform: scaleY(1);
+    }
+    
+    .dark-card-btn .card-body {
+        position: relative;
+        z-index: 1;
+    }
+
+    /* Changement de couleur au survol pour rester lisible sur l'orange */
+    .dark-card-btn:hover h5,
+    .dark-card-btn:hover p,
+    .dark-card-btn:hover .icon-circle {
+        color: #000 !important;
+    }
+
+    /* Icône de base */
+    .dark-card-btn .icon-circle {
+        width: 60px; height: 60px;
+        background: rgba(255, 165, 0, 0.1);
+        color: orange;
+        border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 1.5rem;
+        transition: all 0.4s;
+    }
+
+    /* Animation de l'icône au survol */
+    .dark-card-btn:hover .icon-circle {
+        background: rgba(0,0,0,0.1);
+        transform: scale(1.1);
+    }
+
+    .dark-card-btn h5 {
+        color: #fff;
+        transition: all 0.4s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    
+    .dark-card-btn:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 35px rgba(255, 165, 0, 0.2) !important;
+        border-color: orange !important;
+    }
+    
+    .dark-card-btn:hover .icon-circle {
+        background-color: #fff;
+        color: orange;
+        transform: scale(1.1);
+    }
+    
+    .dark-card-btn:hover h5 {
+        color: #fff;
+    }
+
+/* =========================================
+   GLOBAL MOBILE RESPONSIVENESS (ANDROID FIX)
+   ========================================= */
+html, body {
+    overflow-x: hidden;
+    max-width: 100vw;
+    width: 100%;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+img, video, iframe {
+    max-width: 100%;
+    height: auto;
+}

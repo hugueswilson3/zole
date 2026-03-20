@@ -1,0 +1,40 @@
+# Base de données
+db.sqlite3
+*.db
+
+# Environnement
+ .env
+ .venv/
+ venv/
+ env/
+ ENV/
+
+# Docker / Binaires
+production.tar
+*.tar
+*.iso
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Logs
+logs/
+*.log
+*.mp4
+*.tar
+
+# Médias / Statiques (Volumes Docker)
+media/
+staticfiles/
+node_modules/
+videos/
+# VS Code / IDE
+.vscode/
+.history/
+.idea/
+*.swp
+.DS_Store
+

@@ -1,0 +1,89 @@
+# ============================================================
+# docker-compose.yml — Projet Django (kinera-filmfixers)
+# PostgreSQL | Gunicorn | Nginx (load balancer + reverse proxy)
+# ============================================================
+
+services:
+
+  # ----------------------------------------------------------
+  # Base de données PostgreSQL avec volume persistant
+  # ----------------------------------------------------------
+  db:
+    image: postgres:16-alpine
+    container_name: kinera_db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB:       ${POSTGRES_DB:-kinera_db}
+      POSTGRES_USER:     ${POSTGRES_USER:-kinera_user}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-kinera_password}
+    ports:
+      - "5432:5432"
+    volumes:
+      # Données PostgreSQL persistantes entre redémarrages
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-kinera_user} -d ${POSTGRES_DB:-kinera_db}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 10s
+
+  # ----------------------------------------------------------
+  # Application Django + Gunicorn
+  # Pour le load balancing horizontal : docker-compose up --scale web=3
+  # (retirer container_name si vous utilisez --scale)
+  # ----------------------------------------------------------
+  web:
+    build: .
+    restart: unless-stopped
+    expose:
+      - "8000"                          # Exposé uniquement à nginx (pas sur l'hôte)
+    env_file:
+      - .env
+    environment:
+      DJANGO_SETTINGS_MODULE: backend.settings
+      POSTGRES_DB:            ${POSTGRES_DB:-kinera_db}
+      POSTGRES_USER:          ${POSTGRES_USER:-kinera_user}
+      POSTGRES_PASSWORD:      ${POSTGRES_PASSWORD:-kinera_password}
+      POSTGRES_HOST:          db
+      POSTGRES_PORT:          "5432"
+    volumes:
+      # Fichiers media uploadés (photos, vidéos…) — persistants
+      - media_data:/app/media
+      # Fichiers statiques collectés par Django
+      - static_data:/app/staticfiles
+      # Logs applicatifs
+      - ./API/backend/logs:/app/logs
+    depends_on:
+      db:
+        condition: service_healthy     # Attend que PostgreSQL soit prêt
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/admin/')"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+
+  # ----------------------------------------------------------
+  # Nginx — Load Balancer + Reverse Proxy
+  # ----------------------------------------------------------
+  nginx:
+    image: nginx:alpine
+    container_name: kinera_nginx
+    restart: unless-stopped
+    ports:
+      - "80:80"                         # Point d'entrée public
+    volumes:
+      - ./nginix/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+      - static_data:/app/staticfiles:ro
+      - media_data:/app/media:ro
+    depends_on:
+      - web
+
+# ----------------------------------------------------------
+# Volumes nommés Docker (gérés par Docker Engine)
+# ----------------------------------------------------------
+volumes:
+  postgres_data:                        # Données PostgreSQL — CRITIQUE, ne jamais supprimer
+  media_data:                           # Fichiers uploadés
+  static_data:                          # Fichiers statiques Django

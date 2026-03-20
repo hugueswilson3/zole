@@ -1,0 +1,615 @@
+        :root {
+            --primary: #EE7A0D;
+            --bg-deep: #080808;
+            --bg-card: #121212;
+            --accent-gradient: linear-gradient(45deg, #EE7A0D, #ff9d42);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-deep);
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+
+        /* --- Custom Scrollbar --- */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: #000; }
+        ::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 10px; }
+
+        /* --- Style de la Navbar --- */
+        .brand-graffiti {
+            /* Taille beaucoup plus grande */
+            font-size: 2.8rem !important; 
+            font-family: 'Permanent Marker', cursive !important;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: inline-block;
+            /* Inclinaison pour l'effet tagué à la main */
+            transform: rotate(-3deg) skew(-5deg);
+            transition: 0.3s ease;
+            padding: 10px 0;
+        }
+
+        .brand-graffiti .text-white {
+            color: #ffffff;
+            /* Ombre portée pour donner du relief (style graffiti 3D) */
+            text-shadow: 4px 4px 0px var(--primary);
+            -webkit-text-stroke: 1px rgba(0,0,0,0.5); /* Contour fin noir */
+        }
+
+        .brand-graffiti .dot-orange {
+            color: var(--primary);
+            font-size: 3.5rem;
+            /* Effet de "goutte" de peinture sur le point */
+            text-shadow: 2px 2px 10px rgba(238, 122, 13, 0.8);
+        }
+
+        /* Animation au survol */
+        .brand-graffiti:hover {
+            transform: rotate(0deg) scale(1.1);
+            filter: drop-shadow(0 0 10px var(--primary));
+        }
+
+        /* Ajustement pour mobile pour ne pas que ce soit trop gros */
+        @media (max-width: 768px) {
+            .brand-graffiti {
+                font-size: 2rem !important;
+            }
+        }
+        /* 1. Le Logo */
+        .brand-text {
+            font-family: 'Syncopate', sans-serif;
+            font-weight: 700;
+            color: white;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+        .brand-dot {
+            color: var(--primary); /* L'orange du logo */
+            font-size: 1.5rem;
+        }
+        .navbar-brand:hover .brand-text {
+            color: var(--primary); /* Le texte devient orange au survol */
+        }
+
+        /* 2. Les Liens de navigation */
+        .navbar-nav .nav-link {
+            color: rgba(255, 255, 255, 0.8) !important; /* Blanc cassé par défaut */
+            position: relative;
+            transition: 0.3s ease;
+        }
+
+        /* Effet au survol (Couleur Logo) */
+        .navbar-nav .nav-link:hover {
+            color: var(--primary) !important;
+        }
+
+        /* Petite ligne orange sous le lien au survol */
+        .navbar-nav .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: 5px;
+            left: 50%;
+            background-color: var(--primary);
+            transition: 0.3s ease;
+            transform: translateX(-50%);
+        }
+        .navbar-nav .nav-link:hover::after {
+            width: 20px;
+        }
+
+        /* 3. Bouton Contact spécial */
+        .btn-nav-contact {
+            border: 1px solid var(--primary) !important;
+            color: var(--primary) !important;
+            border-radius: 0; /* Look carré cinéma */
+            transition: 0.4s !important;
+        }
+        .btn-nav-contact:hover {
+            background-color: var(--primary) !important;
+            color: white !important;
+        }
+
+        /* 4. Navbar au scroll (Déjà dans votre code, on l'affine) */
+        .navbar.scrolled {
+            background: rgba(0, 0, 0, 0.95) !important;
+            padding: 12px 0 !important;
+            border-bottom: 2px solid var(--primary); /* Ligne fine orange en bas au scroll */
+        }
+
+        /* --- Hero Section Cinematic --- */
+        .hero {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-video-bg {
+            position: absolute; top:0; left:0; width:100%; height:100%; object-fit:cover;
+            z-index: -2; opacity: 0.5; transform: scale(1.1);
+        }
+        .hero-overlay {
+            position: absolute; inset:0; 
+            background: linear-gradient(0deg, var(--bg-deep) 5%, transparent 100%);
+            z-index: -1;
+        }
+        .hero-content h1 {
+            font-family: 'Syncopate', sans-serif;
+            font-size: clamp(2.5rem, 10vw, 6rem);
+            line-height: 0.9;
+            text-transform: uppercase;
+            -webkit-text-stroke: 1px rgba(255,255,255,0.2);
+            color: transparent;
+            transition: 0.5s;
+        }
+        .hero-content h1 span { color: white; -webkit-text-stroke: 0; }
+        .hero-content h1:hover { -webkit-text-stroke: 1px var(--primary); }
+
+        /* --- Section Logos "Trusted By" --- */
+        .client-logos img {
+            filter: grayscale(1) brightness(2);
+            opacity: 0.5;
+            max-height: 40px;
+            transition: 0.3s;
+        }
+        .client-logos img:hover { filter: grayscale(0); opacity: 1; }
+
+        /* --- Glass Cards --- */
+        .glass-card {
+            background: var(--bg-card);
+            border: 1px solid rgba(255,255,255,0.05);
+            padding: 40px;
+            border-radius: 20px;
+            height: 100%;
+            transition: 0.4s;
+        }
+        .glass-card:hover {
+            border-color: var(--primary);
+            background: rgba(238, 122, 13, 0.02);
+            transform: translateY(-10px);
+        }
+
+        /* --- Location Spotlight (Nouveau) --- */
+        .loc-img {
+            height: 400px;
+            width: 100%;
+            object-fit: cover;
+            border-radius: 20px;
+            filter: saturate(0.8);
+            transition: 0.6s;
+        }
+        .loc-card:hover .loc-img { filter: saturate(1.2); transform: scale(1.02); }
+
+        /* --- WhatsApp LEFT Fix --- */
+        .wa-float {
+            position: fixed;
+            top: 50%;            /* On le place à 50% de la hauteur */
+            left: 1% ;             /* Collé au bord gauche */
+            transform: translateY(-20%); /* Centrage vertical parfait selon sa propre hauteur */
+            z-index: 9999;
+            background: #E29607;
+            color: white;
+            padding: 12px 20px 12px 15px; /* Un peu plus d'espace à droite */
+            border-radius: 50px 50px 50px 50px; /* Arrondi uniquement à droite pour l'effet "onglet" */
+            font-weight: 700;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 5px 0 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        .wa-float:hover {
+            padding-left: 25px;   /* Le bouton sort un peu plus au survol */
+            color: white;
+            background: #20ba5a;
+            box-shadow: 8px 0 20px rgba(37, 211, 102, 0.4);
+        }
+        @keyframes pulse-wa {
+            0% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7); }
+            70% { box-shadow: 0 0 0 15px rgba(37, 211, 102, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+        }
+        .wa-float {
+            animation: pulse-wa 2s infinite;
+        }
+        .wa-badge {
+            position: absolute; top: -5px; right: -5px;
+            background: var(--primary); width: 15px; height: 15px;
+            border-radius: 50%; border: 2px solid white;
+        }
+
+        /* --- Kit Section (Nouveau) --- */
+        .kit-item { border-bottom: 1px solid #222; padding: 20px 0; }
+        .kit-item:hover { color: var(--primary); }
+
+        /* --- Footer --- */
+        .footer-cta {
+            background: var(--accent-gradient);
+            padding: 80px 0;
+            border-radius: 40px 40px 0 0;
+            color: black;
+        }
+        .hero-cinematic {
+            position: relative;
+            width: 100%;      /* Toute la largeur */
+            height: 60vh;     /* Hauteur réduite (60% de l'écran au lieu de 100%) */
+            min-height: 350px;
+            overflow: hidden;
+            background-color: #000; /* Fond noir pour le look cinéma */
+                }
+
+        .hero-cinematic video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Important : remplit toute la largeur sans déformer */
+            transform: translate(-50%, -50%);
+            z-index: 1;
+            opacity: 0.7; /* Légère transparence pour le look premium */
+        }
+
+        .hero-cinematic .overlay-content {
+            position: relative;
+            z-index: 2; /* Passe au dessus de la vidéo */
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background: linear-gradient(to bottom, rgba(63, 60, 60, 0.3), rgba(8,8,8,1)); /* Fondu vers le contenu suivant */
+        }
+
+        /* Ajustement pour mobile */
+        @media (max-width: 768px) {
+            .hero-cinematic {
+                height: 40vh; /* Encore plus petit sur mobile pour l'ergonomie */
+            }
+        }
+        /*Section Ce que nous faisons */
+        .expertise-card {
+            background: #111; /* Fond sombre pour le look cinéma */
+            padding: 40px;
+            border-radius: 0;
+            border: 1px solid rgba(255,255,255,0.05);
+            transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+            position: relative;
+        }
+
+        .expertise-card:hover {
+            background: #181818;
+            border-color: var(--primary); /* L'orange de votre marque */
+            transform: translateY(-10px);
+        }
+
+        .expertise-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 25px;
+        }
+
+        .expertise-card h4 {
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+
+        .expertise-card ul li {
+            margin-top: 10px;
+            letter-spacing: 0.5px;
+            font-size: 0.85rem;
+        }
+        .expertise-intro {
+            /* Couleur du texte principal en blanc brillant pour le contraste */
+            color: #ffffff !important; 
+            font-size: 1.25rem;
+            line-height: 1.6;
+            /* Couleur de la bordure gauche (couleur du logo) */
+            border-color: var(--primary) !important;
+            /* Un léger dégradé de fond pour faire ressortir le bloc */
+            background: linear-gradient(to right, rgba(238, 122, 13, 0.05), transparent);
+            padding-top: 10px;
+            padding-bottom: 10px;
+        }
+        /* On s'assure que le texte orange est bien celui du logo */
+        .text-primary {
+            color: var(--primary) !important;
+        }
+
+        /* partie Logo*/
+
+        /* Container du logo pour l'effet d'inclinaison */
+        .brand-logo-container {
+            display: inline-block;
+            padding: 5px 0;
+            transition: 0.3s ease;
+            /* On garde l'inclinaison graffiti pour le logo aussi */
+            transform: rotate(-3deg); 
+        }
+
+        /* Style de l'image du logo */
+        .nav-logo {
+            height: 200px;    /* Ajuste la hauteur selon tes besoins */
+            width: auto;     /* Garde les proportions */
+            filter: drop-shadow(2px 2px 0px rgba(0,0,0,0.5)); /* Ombre légère */
+            transition: 0.3s ease;
+        }
+
+        /* Effet au survol du logo */
+        .brand-logo-container:hover {
+            transform: rotate(0deg) scale(1.65); /* Il se remet droit et grossit */
+        }
+
+        .brand-logo-container:hover .nav-logo {
+            /* Ajoute une lueur orange autour du logo au survol */
+            filter: drop-shadow(0 0 10px var(--primary)); 
+        }
+
+        /* Ajustement pour la navbar au scroll */
+        .navbar.scrolled .nav-logo {
+            height: 100px; /* Le logo rétrécit légèrement quand on scroll */
+        }
+
+        /* Ajustement Mobile */
+        @media (max-width: 768px) {
+            .nav-logo {
+                height: 40px;
+            }
+        }
+
+
+        /* Pour la langue */
+        /* Style du Dropdown de langue */
+        .dropdown-menu-dark .dropdown-item {
+            color: white;
+            font-size: 0.8rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+
+        .dropdown-menu-dark .dropdown-item:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .dropdown-item.active {
+            background-color: transparent !important;
+            color: var(--primary) !important;
+        }
+
+        /* Enlever la flèche par défaut si tu veux un look plus épuré */
+        .dropdown-toggle::after {
+            color: var(--primary);
+        }
+
+           :root {
+        /* 1. MODIFIE ICI LES COULEURS DE TON LOGO */
+        --brand-color: #EA8808;      /* Couleur principale (Jaune/Or/Rouge...) */
+        --bg-deep: #0F1115;          /* Fond principal (Noir très profond) */
+        --bg-card: #1C1F26;          /* Fond des cartes (Gris foncé) */
+        --text-main: #E2E8F0;        /* Couleur du texte (Blanc cassé/Gris clair) */
+        --text-muted: #CBD5E1;      /* Texte secondaire (Changé pour une meilleure visibilité: #94A3B8 -> #CBD5E1) */
+    }
+
+    body {
+        background-color: var(--bg-deep);
+        color: var(--text-main);
+        font-family: 'Inter', sans-serif;
+        line-height: 1.7;
+        margin: 0;
+    }
+
+    /* Hero Section */
+    .hero-header {
+        background: linear-gradient(rgba(8,8,8,0.8), rgba(8,8,8,1)), 
+                    url('https://images.unsplash.com/photo-1478720568477-152d9b164e26?ixlib=rb-4.0.3&auto=format&fit=crop&w=1350&q=80');
+        background-size: cover;
+        background-position: center;
+        padding: 100px 0 60px 0;
+        text-align: center;
+    }
+
+    .hero-header h1 {
+        font-size: 3.5rem;
+        font-weight: 800;
+        color: var(--brand-color);
+        text-transform: uppercase;
+        letter-spacing: -1px;
+        margin-bottom: 10px;
+    }
+
+    .hero-header p {
+        font-size: 1.3rem;
+        color: var(--text-main);
+        font-weight: 300;
+        max-width: 700px;
+        margin: 0 auto;
+    }
+
+    /* Container */
+    .container {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+
+    /* Sections */
+    .section-padding { padding: 80px 0; }
+
+    .section-title {
+        text-align: center;
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 40px;
+        color: var(--brand-color);
+    }
+
+    /* Intro Text */
+    .intro-box {
+        text-align: center;
+        max-width: 850px;
+        margin: 0 auto 60px auto;
+        font-size: 1.2rem;
+        color: var(--text-main);
+    }
+
+    /* Grid & Cards */
+    .service-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 30px;
+    }
+
+    .service-card {
+        background-color: var(--bg-card);
+        padding: 40px;
+        border-radius: 16px;
+        border: 1px solid rgba(255, 255, 255, 0.05);
+        transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    .service-card:hover {
+        transform: translateY(-10px);
+        border-color: var(--brand-color);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .icon-circle {
+        width: 60px;
+        height: 60px;
+        background: rgba(234, 179, 8, 0.1); /* Couleur du logo avec transparence */
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.8rem;
+        margin-bottom: 25px;
+        color: var(--brand-color);
+    }
+
+    .service-card h3 {
+        font-size: 1.5rem;
+        margin-bottom: 15px;
+        color: var(--text-main);
+    }
+
+    .service-card p {
+        color: var(--text-muted);
+        font-size: 1rem;
+    }
+
+    /* Country List */
+    .country-wrapper {
+        background-color: var(--bg-card);
+        padding: 50px;
+        border-radius: 20px;
+        text-align: center;
+        margin-top: 50px;
+    }
+
+    .country-tag {
+        display: inline-block;
+        border: 1px solid var(--brand-color);
+        color: var(--brand-color);
+        padding: 8px 20px;
+        margin: 6px;
+        border-radius: 50px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: 0.3s;
+    }
+
+    .country-tag:hover {
+        background: var(--brand-color);
+        color: var(--bg-deep);
+    }
+
+    /* CTA Button */
+    .cta-area {
+        text-align: center;
+        padding: 100px 0;
+    }
+
+    .btn-brand {
+        background-color: var(--brand-color);
+        color: var(--bg-deep) !important;
+        font-weight: 700;
+        text-transform: uppercase;
+        padding: 18px 45px;
+        border-radius: 12px;
+        text-decoration: none;
+        font-size: 1.1rem;
+        transition: 0.3s;
+        display: inline-block;
+    }
+
+    .btn-brand:hover {
+        opacity: 0.9;
+        transform: scale(1.05);
+    }
+
+    /* Mobile adjustments */
+    @media (max-width: 768px) {
+        .hero-header h1 { font-size: 2.5rem; }
+    }
+    /* Classe fw-black absente de Bootstrap */
+    .fw-black { font-weight: 900 !important; }
+
+    .video-container { position: relative; }
+
+    .mute-toggle-btn {
+        position: absolute;
+        top: 15px;
+        right: 15px;
+        background: rgba(0, 0, 0, 0.5);
+        color: white;
+        border: 1px solid rgba(255,255,255,0.3);
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        z-index: 10;
+        transition: 0.3s;
+    }
+
+    .mute-toggle-btn:hover {
+        background: var(--brand-color, #EA8808);
+        transform: scale(1.1);
+    }
+
+    /* Helper pour le texte "muted" dans certains cas pour lisibilité max */
+    .text-muted {
+        color: #CBD5E1 !important; /* Force le text-muted à une couleur plus brillante sur fond noir */
+    }
+    .text-white-50 {
+        color: rgba(255, 255, 255, 0.7) !important; /* Un blanc 50% souvent trop sombre, ici à 70% */
+    }
+
+/* =========================================
+   GLOBAL MOBILE RESPONSIVENESS (ANDROID FIX)
+   ========================================= */
+html, body {
+    overflow-x: hidden;
+    max-width: 100vw;
+    width: 100%;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+img, video, iframe {
+    max-width: 100%;
+    height: auto;
+}

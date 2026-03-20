@@ -1,0 +1,202 @@
+{% extends 'Admin/Page_Backend/base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+
+{% block title %}Gestion des Accès | Kinéra Studio{% endblock %}
+
+{% block content %}
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
+
+    :root {
+        --studio-bg: #030308;
+        --accent-color: #EE7A0D;
+        --glass-white: rgba(255, 255, 255, 0.03);
+        --glass-border: rgba(255, 255, 255, 0.08);
+        --text-dim: #94a3b8;
+    }
+
+    .studio-wrapper {
+        background-color: var(--studio-bg);
+        min-height: 100vh;
+        color: white;
+        font-family: 'Outfit', sans-serif;
+        position: relative;
+        padding-bottom: 5rem;
+    }
+
+    .nebula-bg {
+        position: fixed;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: radial-gradient(circle at 70% 80%, rgba(59, 130, 246, 0.05) 0%, transparent 40%);
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    .content-relative { position: relative; z-index: 1; }
+
+    .glow-text {
+        background: linear-gradient(90deg, var(--accent-color), #ffb86c);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+
+    .glass-card {
+        background: var(--glass-white);
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--glass-border);
+        border-radius: 24px;
+        padding: 2rem;
+    }
+
+    .form-label {
+        color: var(--text-dim);
+        font-weight: 600;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 0.8rem;
+    }
+
+    .access-section-title {
+        border-bottom: 1px solid var(--glass-border);
+        padding-bottom: 1rem;
+        margin-bottom: 1.5rem;
+        font-weight: 700;
+        color: white;
+    }
+
+    /* Custom Checkbox/Switch styling for Dark Theme */
+    .form-check-input {
+        background-color: rgba(255,255,255,0.1);
+        border-color: var(--glass-border);
+    }
+    .form-check-input:checked {
+        background-color: var(--accent-color);
+        border-color: var(--accent-color);
+    }
+    .form-check-label { color: #f1f5f9; cursor: pointer; }
+
+    .access-groups-grid ul {
+        list-style: none;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        gap: 15px;
+    }
+    .access-groups-grid li {
+        background: rgba(255,255,255,0.03);
+        padding: 15px;
+        border-radius: 12px;
+        border: 1px solid var(--glass-border);
+        transition: 0.3s;
+    }
+    .access-groups-grid li:hover {
+        background: rgba(255,255,255,0.06);
+        border-color: var(--accent-color);
+    }
+
+    .btn-premium {
+        background: linear-gradient(135deg, var(--accent-color) 0%, #ff9d42 100%);
+        color: black !important;
+        font-weight: 700;
+        border-radius: 12px;
+        padding: 12px 25px;
+        border: none;
+        transition: 0.3s;
+        text-decoration: none;
+    }
+    .btn-premium:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(238, 122, 13, 0.3); }
+
+    .btn-outline-studio {
+        background: transparent;
+        border: 1px solid var(--glass-border);
+        color: white;
+        padding: 12px 25px;
+        border-radius: 12px;
+        transition: 0.3s;
+        text-decoration: none;
+    }
+    .btn-outline-studio:hover { background: var(--glass-white); border-color: white; }
+</style>
+
+<div class="studio-wrapper">
+    <div class="nebula-bg"></div>
+
+    <div class="container py-5 content-relative">
+        <nav class="mb-5">
+            <a href="{% url 'user_list' %}" class="btn-outline-studio btn-sm">
+                <i class="bi bi-arrow-left me-1"></i> Retour à la Liste
+            </a>
+        </nav>
+
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+                <div class="mb-5">
+                    <span class="text-muted text-uppercase small letter-spacing-2">Security Hub</span>
+                    <h1 class="display-5 fw-bold text-white m-0">Gérer les <span class="glow-text">Accès</span></h1>
+                    <p class="text-white-50 mt-2">Utilisateur : <strong>{{ object.email }}</strong></p>
+                </div>
+
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="row g-4">
+                        <div class="col-md-8">
+                            <div class="glass-card h-100">
+                                <h5 class="access-section-title"><i class="bi bi-shield-check me-2"></i>Rôles Administratifs</h5>
+                                <div class="mb-4 d-flex flex-column gap-3">
+                                    <div class="form-check form-switch p-3 bg-white-5 rounded-4 border border-white-10">
+                                        <div class="ms-4">
+                                            {{ form.is_staff }}
+                                            <label class="form-check-label ms-2 fw-semibold" for="{{ form.is_staff.id_for_label }}">Accès au Staff</label>
+                                            <div class="small text-muted fst-italic">Permet la connexion à l'interface d'administration.</div>
+                                        </div>
+                                    </div>
+                                    <div class="form-check form-switch p-3 bg-white-5 rounded-4 border border-white-10">
+                                        <div class="ms-4">
+                                            {{ form.is_superuser }}
+                                            <label class="form-check-label ms-2 fw-semibold" for="{{ form.is_superuser.id_for_label }}">Super-utilisateur</label>
+                                            <div class="small text-muted fst-italic">Octroie tous les droits d'administration système.</div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <h5 class="access-section-title mt-4"><i class="bi bi-grid-3x3-gap me-2"></i>Accès par Section</h5>
+                                <div class="access-groups-grid">
+                                    {{ form.groups }}
+                                </div>
+
+                                <div class="mt-5 d-flex gap-3">
+                                    <button type="submit" class="btn-premium">
+                                        <i class="bi bi-cloud-upload-fill me-2"></i> Sauvegarder les permissions
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <div class="glass-card" style="background: rgba(238, 122, 13, 0.05);">
+                                <h6 class="fw-bold mb-3"><i class="bi bi-info-circle me-1"></i> Guide des Accès</h6>
+                                <div class="small lh-lg text-white-50">
+                                    <p><strong>Staff</strong>: Accès aux outils internes mais avec des restrictions de sécurité.</p>
+                                    <p><strong>Super Admin</strong>: Pouvoir absolu sur le contenu et les configurations.</p>
+                                    <p><strong>Groupes</strong>: Assignez l'utilisateur à des départements spécifiques (Messages, Vidéos, Portfolio).</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Styling the groups list dynamically
+    document.querySelectorAll('.access-groups-grid input').forEach(el => {
+        el.classList.add('form-check-input');
+        if (el.parentElement.tagName === 'LABEL') {
+             el.parentElement.classList.add('form-check-label');
+        }
+    });
+</script>
+{% endblock %}

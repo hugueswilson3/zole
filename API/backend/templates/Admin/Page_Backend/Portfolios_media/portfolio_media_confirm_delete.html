@@ -1,0 +1,134 @@
+{% extends 'Admin/Page_Backend/base.html' %}
+{% load static %}
+
+{% block title %}Supprimer Média | Kinéra Studio{% endblock %}
+
+{% block content %}
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700&display=swap');
+
+    :root {
+        --studio-bg: #030308;
+        --accent-color: #EE7A0D;
+        --glass-white: rgba(255, 255, 255, 0.03);
+        --glass-border: rgba(255, 255, 255, 0.08);
+        --text-dim: #94a3b8;
+    }
+
+    .studio-wrapper {
+        background-color: var(--studio-bg);
+        min-height: 100vh;
+        color: white;
+        font-family: 'Outfit', sans-serif;
+        position: relative;
+        padding-bottom: 5rem;
+    }
+
+    .nebula-bg {
+        position: fixed;
+        top: 0; left: 0; width: 100%; height: 100%;
+        background: radial-gradient(circle at 50% 50%, rgba(239, 68, 68, 0.1) 0%, transparent 60%);
+        z-index: 0;
+        pointer-events: none;
+    }
+
+    .content-relative { position: relative; z-index: 1; }
+
+    .glass-card {
+        background: var(--glass-white);
+        backdrop-filter: blur(20px);
+        border: 1px solid var(--glass-border);
+        border-radius: 24px;
+        padding: 3rem;
+        text-align: center;
+    }
+
+    .delete-icon {
+        width: 80px; height: 80px;
+        background: rgba(239, 68, 68, 0.1);
+        color: #ef4444;
+        border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 2.5rem;
+        margin: 0 auto 2rem;
+        border: 1px solid rgba(239, 68, 68, 0.2);
+    }
+
+    .media-preview-mini {
+        width: 200px;
+        height: 120px;
+        border-radius: 12px;
+        overflow: hidden;
+        margin: 1.5rem auto;
+        border: 1px solid var(--glass-border);
+    }
+
+    .media-preview-mini img, .media-preview-mini video {
+        width: 100%; height: 100%; object-fit: cover;
+    }
+
+    .btn-danger-premium {
+        background: #ef4444;
+        color: white !important;
+        font-weight: 700;
+        border-radius: 12px;
+        padding: 14px 25px;
+        border: none;
+        transition: 0.3s;
+        text-decoration: none;
+    }
+    .btn-danger-premium:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(239, 68, 68, 0.3); }
+
+    .btn-outline-studio {
+        background: transparent;
+        border: 1px solid var(--glass-border);
+        color: white;
+        padding: 14px 25px;
+        border-radius: 12px;
+        transition: 0.3s;
+        text-decoration: none;
+    }
+    .btn-outline-studio:hover { background: var(--glass-white); border-color: white; }
+</style>
+
+<div class="studio-wrapper">
+    <div class="nebula-bg"></div>
+
+    <div class="container py-5 content-relative">
+        <div class="row justify-content-center">
+            <div class="col-lg-6">
+                <div class="glass-card">
+                    <div class="delete-icon">
+                        <i class="bi bi-exclamation-triangle-fill"></i>
+                    </div>
+                    
+                    <h2 class="fw-bold text-white mb-3">Supprimer ce média ?</h2>
+                    <p class="text-white-50 px-md-5">
+                        Êtes-vous sûr de vouloir supprimer cet asset du projet <strong>{{ object.project.title }}</strong> ? Cette action est irréversible.
+                    </p>
+
+                    <div class="media-preview-mini">
+                        {% if object.is_video %}
+                            <video muted src="{{ object.file.url }}"></video>
+                        {% else %}
+                            <img src="{{ object.file.url }}" alt="Preview">
+                        {% endif %}
+                    </div>
+
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="mt-5 d-flex gap-3 justify-content-center">
+                            <button type="submit" class="btn-danger-premium">
+                                <i class="bi bi-trash3 me-2"></i> Confirmer la suppression
+                            </button>
+                            <a href="{% url 'portfolio_media_list' %}" class="btn-outline-studio">
+                                Annuler
+                            </a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

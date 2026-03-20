@@ -1,0 +1,106 @@
+/* clean.css — styles extraits depuis inline styles pour rendre le template plus propre */
+
+/* HERO */
+/* .hero-section {
+  position: relative;
+  height: 60vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+} */
+/* .hero-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  z-index: -1;
+} */
+/* .hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.35);
+  z-index: 0; */
+/* }
+.hero-content {
+  z-index: 1;
+  text-align: center;
+  padding: 2rem;
+  color: #fff;
+} */
+/* .hero-logo {
+  height: 500px;
+  width: auto;
+  max-width: 80%;
+} */
+
+/* Bouton portfolio */
+/* .btn-custom-portfolio {
+  background: #ee7a0d;
+  color: #fff;
+  padding: 0.6rem 1.5rem;
+  border-radius: 40px;
+  text-decoration: none;
+  display: inline-block;
+  font-weight: 600;
+}
+.btn-custom-portfolio:hover {
+  opacity: 0.95;
+} */
+
+/* Floating WhatsApp */
+/* .floating-whatsapp {
+  position: fixed;
+  left: 5%;
+  top: 50%;
+  transform: translateY(-50%);
+  background-color: #ec9c08;
+  color: #fff;
+  border-radius: 50px;
+  text-decoration: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.2);
+  z-index: 1000;
+} */
+
+/* Cards & overlays */
+/* .card-bg-image { width: 100%; height: 100%; object-fit: cover; display: block; }
+.card-overlay { position: absolute; top: 0; left: 0; right: 0; bottom: 0; background: linear-gradient(180deg, rgba(0,0,0,0.25), rgba(0,0,0,0.4)); } */
+
+/* Video thumbnail */
+/* .video-thumbnail { cursor: pointer; display: inline-block; position: relative; }
+.play-button { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 72px; height: 72px; background: rgba(0,0,0,0.6); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 28px; } */
+
+/* Responsive */
+/* @media (max-width: 768px) {
+  .hero-logo { height: 160px; }
+  .btn-custom-portfolio { padding: 0.5rem 1rem; }
+  .floating-whatsapp { left: 12px; top: 50%; transform: translateY(-50%); }
+  .hero-section { height: 50vh; }
+} */
+
+/* Sections ajoutées */
+/* .services-detailed .card { border: none; }
+.team-section .rounded-circle { border: 4px solid rgba(0,0,0,0.05); }
+.testimonials-section .carousel-item { min-height: 120px; }
+.faq-section .accordion-button { background: #fff; }
+.section-title { color: #222; } */
+
+/* Portfolio */
+/* .portfolio-list .card { border: 0; box-shadow: 0 6px 18px rgba(0,0,0,0.06); }
+.portfolio-list .card-title { font-weight: 700; }
+.portfolio-detail img { max-height: 480px; object-fit: cover; } */
+
+
