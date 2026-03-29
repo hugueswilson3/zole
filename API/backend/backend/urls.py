@@ -28,8 +28,8 @@ urlpatterns = [
     path('rosetta/', include('rosetta.urls')),
     path('production', include('produition.urls')), 
 ]
-if settings.DEBUG:
-    urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
+# Servir les fichiers media directement par Django (nécessaire car Nginx a été supprimé)
+urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
 urlpatterns += i18n_patterns(
     path('admin/', admin.site.urls),
     path('', index.as_view(), name='dashboard'),
